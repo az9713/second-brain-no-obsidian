@@ -1,5 +1,11 @@
 # Stale Claims
 
+## OVERDUE - flagged 2026-08-17 (dream run)
+
+**The 7-day market/finance window is 14 days past due.** Its `Review by: 2026-08-03` date passed and the claims below were **not** re-verified on 2026-08-17: the run was headless and had no web access (WebSearch was denied), so no fresh sources could be checked. The date is deliberately **not** rolled forward - moving it without a real check would launder an unverified claim as verified. The next run with web access must re-verify the five market rows and then set a new `Review by:` date.
+
+The 30-day model-capability window (`Review by: 2026-08-26`) is **not** yet due as of 2026-08-17 (9 days out).
+
 ## Current Status
 
 Re-verified 2026-07-27 (web pass, audit implementation). Both overdue windows (7-day market claims due 2026-06-15; 30-day capability claims due 2026-07-08) are now cleared. Verdicts below use: **confirmed** (fresh sources support it), **moved** (real developments changed the picture), **unverifiable** (no external check possible; keep as attributed claim), **thesis** (framework claim, falsified only by accumulating counter-evidence).
@@ -8,7 +14,7 @@ Review-date convention: lines matching `Review by: YYYY-MM-DD` are machine-check
 
 ## Re-Verified 2026-07-27 - Market / finance / structure claims (7-day policy)
 
-Next scheduled check - Review by: 2026-08-03
+Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03; flagged 2026-08-17, not re-verified (no web access in the headless run).** Every verdict in this table is as of 2026-07-27 and is now 3 weeks old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|

@@ -2,7 +2,48 @@
 
 ## Last Lint Run
 
-2026-07-21 (dream sequence - reconciliation and integrity run)
+2026-08-17 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+
+## Summary (2026-08-17 run)
+
+Report: `outputs/briefs/2026-08-17-dream-sequence.md`.
+
+- **Phase 0 checker did NOT run.** `python ~/second-brain/scripts/check-invariants.py` was refused by the permission layer in this headless session (only `python --version` is auto-allowed). The run is therefore **formally incomplete** against its own contract, which requires a green checker at the end. Substitute read-only checks were done by hand with `grep`/`find` and are listed below; they cover links, index coverage, evidence tiers, and registry/manifest agreement, but not whatever else the checker asserts.
+- **Phases 1-2 (raw ingestion, wiki folding) could not run.** The `raw/` symlink resolves to `~/Downloads/projects`, outside this session's allowed directory; `Read`, `ls`, and `head` on any path under `raw/` were all refused. No raw file could be opened, so nothing could be folded and no provenance path could be re-verified.
+- New raw files processed: 0 (blocked, not "none pending" - see backlog below).
+- Wiki pages created: 0. Wiki pages updated: 4 (`processed.md`, `stale-claims.md`, `lint.md`, `log.md`).
+- Broken links: **0**. All internal Markdown link targets in the 37 wiki `.md` files resolve. Checked by extracting every `](target)` that is not `http…`, then confirming (a) no page under `sources/` or `concepts/` uses a bare root-level filename or a wrong `sources/`|`concepts/` prefix, and (b) no root-level page uses `../`.
+- Orphaned pages: **0**. All 16 concept pages and all 14 source pages are listed in `index.md`.
+- Index repair: **none needed**. `index.md` already covers every page; no additions or removals.
+- Missing provenance: **0**. All 30 source and concept pages carry exactly one `Evidence tier:` line.
+- Contradictions: **0 new** - no new sources were folded, so nothing could contradict anything.
+- Duplicate candidates: **0 new** - no new pages were created.
+- Retrieval defects: **0** - the `Query Starting Points` section of `index.md` still reaches every concept cluster.
+- Stale claims: **1 OVERDUE window flagged**. The 7-day market/finance window (`Review by: 2026-08-03`) is 14 days past due. It was **not** re-verified: `WebSearch` was denied in this headless session. The date was deliberately left un-rolled and the overdue state written into `stale-claims.md`. The 30-day capability window (`Review by: 2026-08-26`) is not yet due.
+
+### Repairs made this run
+
+| Finding | Repair |
+|---|---|
+| `processed.md` rows 13-20 still named the pre-relink path `raw/today_06082026/...`, which no longer exists. The manifest was relinked to `raw/today_MMDDYYYY_brain_dump/today_06082026/...` on 2026-07-27 but the human-readable view was not. | All 8 rows rewritten to the relinked path with a `path relinked 2026-07-27` note. `grep -c "raw/today_06082026/" processed.md` now returns 0. Remaining hits elsewhere are historical narrative in `lint.md` and relink notes inside the two `.jsonl` ledgers - correct to keep. |
+| The 7-day stale-claim window had silently gone overdue. | Overdue banner added at the top of `stale-claims.md` plus an inline warning on the `Review by: 2026-08-03` line, stating that the verdicts are 3 weeks old and were not re-checked. |
+
+### Backlog left unprocessed (blocked, not skipped)
+
+`source_manifest.jsonl` holds 55 records. 51 carry the `processing_status` field: 31 `processed`, 20 `unprocessed`. The other 4 (lines 1-4) predate that field - they are the two seed sources and the two draft-review-kit inbox records, and each is already complete under the older schema (a `processed_date` plus a `status` of `source_summarized_raw_excluded_from_public_snapshot` or `processed_raw_retained_in_inbox`). Noted, not "repaired": rewriting historical ledger rows to a newer schema is a migration decision for the user, not a lint action.
+
+The 20 unprocessed rows are **not** 20 pending files:
+
+- 6 rows are the `claude_subagents_herk__GOOD_ONE` batch (3 files registered twice, runs `20260609-063425` and `20260609-064602`). Superseding `processed` records already exist for all 3 files. Nothing pending.
+- 14 rows are the `.vtt` caption files registered on 2026-07-27 (run `20260727-audit-vtt-registration`): 7 videos, each with an `.en-orig.vtt` and an `.en.vtt` that share a `sha256`, so 7 unique files.
+
+All 7 of those videos were already folded on 2026-06-08 and re-grounded on 2026-07-27 from `transcript.clean.txt` in the same folders, so the `.vtt` files are very likely the caption form of content already in the wiki. **That is a hypothesis, not a verified fact** - confirming it needs the files opened, which this run could not do. They stay `unprocessed`.
+
+### Systemic finding - the scheduled run keeps dying on permission prompts
+
+`.ignore/dream-sequence-task.log` shows the weekly `Claude-Dream-Sequence` task has now failed the same way three times: 2026-08-03 and 2026-08-10 both ended with the agent asking the user for permission to read the skill file and then exiting; 2026-07-27 logged a start with no completion. This 2026-08-17 run hit the same wall and pushed through instead of asking. Net effect: no dream run has completed since 2026-07-21.
+
+Root cause is the harness, not the model: `~/second-brain/scripts/run-dream-sequence.ps1` launches `claude.exe -p` with a permission mode that denies (a) reading anything outside the KB working directory - which is the skill file, the checker script, and the whole `raw/` tree - and (b) running any Python. Fix belongs in the toolkit repo (not writable from here); the exact change is proposed in `outputs/briefs/2026-08-17-dream-sequence.md`.
 
 ## Summary (2026-07-21 run)
 

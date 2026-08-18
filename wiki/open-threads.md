@@ -3,6 +3,7 @@
 ## Second-Brain Operation
 
 - After several real dream-sequence runs, decide whether to add local scheduling.
+- **Decide how much authority the headless weekly run gets** (raised 2026-08-17). Three scheduled runs in a row failed because the agent could not read the skill file, run the phase-0 checker, or open `raw/`, and asking for permission in a headless session is a dead end. The fix is a wider permission grant in `run-dream-sequence.ps1`, which trades safety for autonomy. Open question: grant read access to the whole `raw/` tree and the toolkit, or keep the weekly run lint-only on purpose and fold new sources by hand in an interactive session?
 - Watch for retrieval noise that would justify adding another vault under `<second-brain-container>\`.
 - Add domain-specific stale-claim thresholds only after the vault holds claims that need them.
 - Decide whether future Graphify exports should land in a standard `graph-imports/` quarantine folder before any pages are promoted into `wiki/concepts/`.
