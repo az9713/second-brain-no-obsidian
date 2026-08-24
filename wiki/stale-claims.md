@@ -1,10 +1,10 @@
 # Stale Claims
 
-## OVERDUE - flagged 2026-08-17 (dream run)
+## OVERDUE - re-flagged 2026-08-24 (dream run)
 
-**The 7-day market/finance window is 14 days past due.** Its `Review by: 2026-08-03` date passed and the claims below were **not** re-verified on 2026-08-17: the run was headless and had no web access (WebSearch was denied), so no fresh sources could be checked. The date is deliberately **not** rolled forward - moving it without a real check would launder an unverified claim as verified. The next run with web access must re-verify the five market rows and then set a new `Review by:` date.
+**The 7-day market/finance window is 21 days past due.** Its `Review by: 2026-08-03` date passed and the claims below have still **not** been re-verified. The 2026-08-17 run could not check them (no web access) and the 2026-08-24 run could not either: `WebSearch` was denied again. The date remains deliberately **not** rolled forward - moving it without a real check would launder an unverified claim as verified. The five market verdicts below are now **4 weeks old**. The next run with web access must re-verify them and only then set a new `Review by:` date.
 
-The 30-day model-capability window (`Review by: 2026-08-26`) is **not** yet due as of 2026-08-17 (9 days out).
+**The 30-day model-capability window comes due in 2 days and no capable run is scheduled before then.** `Review by: 2026-08-26` (Wednesday) has not passed as of 2026-08-24, so it is not yet a violation. But the next scheduled dream run is Monday **2026-08-31** - after the date - and that run has no web access under the current launch flags. Unless the toolkit fix lands first or the user runs a web-capable pass by hand, this window will silently become the vault's **second** overdue window on 2026-08-26, exactly the way the first one did.
 
 ## Current Status
 
@@ -14,7 +14,7 @@ Review-date convention: lines matching `Review by: YYYY-MM-DD` are machine-check
 
 ## Re-Verified 2026-07-27 - Market / finance / structure claims (7-day policy)
 
-Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03; flagged 2026-08-17, not re-verified (no web access in the headless run).** Every verdict in this table is as of 2026-07-27 and is now 3 weeks old.
+Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03; flagged 2026-08-17 and again 2026-08-24, still not re-verified (no web access in either headless run).** Every verdict in this table is as of 2026-07-27 and is now 4 weeks old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|
@@ -26,7 +26,7 @@ Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03; flagg
 
 ## Re-Verified 2026-07-27 - Model-capability claims (30-day policy)
 
-Next scheduled check - Review by: 2026-08-26
+Next scheduled check - Review by: 2026-08-26 - **due in 2 days as of 2026-08-24; the next scheduled run (2026-08-31) lands after it and cannot re-verify. See the banner at the top of this file.**
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|

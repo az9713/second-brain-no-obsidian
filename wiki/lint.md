@@ -2,7 +2,43 @@
 
 ## Last Lint Run
 
-2026-08-17 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+2026-08-24 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+
+## Summary (2026-08-24 run)
+
+Report: `outputs/briefs/2026-08-24-dream-sequence.md`.
+
+- **Phase 0 checker did NOT run, for the second run running.** `python ~/second-brain/scripts/check-invariants.py` was refused again. The run is **formally incomplete** against its own contract. The checks below are hand-run `Grep`/`Glob` substitutes over the KB; they are real checks with real results, but narrower than a checker pass.
+- **Phases 1-2 (raw ingestion, wiki folding) blocked again.** `raw/` is a directory symlink to `~/Downloads/projects`; `Get-ChildItem` on it was refused as outside the allowed working directory. No raw file could be opened, so nothing could be folded and no provenance path could be re-verified.
+- New raw files processed: 0 (blocked, not "none pending").
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`).
+- Broken links: **0**. Every non-`http` `](target)` across the 37 wiki `.md` files was extracted and resolved against the real file tree (14 source pages, 16 concept pages, 7 root maintenance files, `source_manifest.jsonl`). One apparent hit is a false positive: `lint.md:15` contains the literal string `](target)` inside a backtick code span describing this very check.
+- Orphaned pages: **0**. `index.md` lists all 16 concept pages (lines 5-10, 14-17, 21-25, 29) and all 14 source pages (lines 33-46).
+- Index repair: **none needed**.
+- Missing provenance: **0**. All 30 source and concept pages carry exactly one `Evidence tier:` line (31 files match the string; the 31st is this file's own prose).
+- Contradictions: **0 new** - nothing folded, so nothing new could contradict anything.
+- Duplicate candidates: **0 new** - no new pages created.
+- Retrieval defects: **0**.
+- Registry drift: **0**. `grep "raw/today_06082026/"` returns 0 hits in `processed.md` - the 2026-08-17 repair held. The 4 remaining hits are historical narrative in this file and are correct to keep.
+- Manifest: unchanged at 55 records, 51 carrying `processing_status` (31 `processed`, 20 `unprocessed`), 4 pre-dating the field. No status changed because nothing was folded.
+- Stale claims: **1 window OVERDUE (now 21 days), 1 window due in 2 days with no capable run scheduled.** See below.
+
+### Repairs made this run
+
+None were needed. Every invariant reachable from inside the KB was already clean; the 2026-08-17 `processed.md` path repair is holding. This run's output is flags and findings, not fixes.
+
+### Stale claims - one overdue, one about to be
+
+| Window | Date | State as of 2026-08-24 |
+|---|---|---|
+| Market / finance (7-day) | `Review by: 2026-08-03` | **21 days overdue.** Not re-verified - `WebSearch` was denied in this run too. Date deliberately not rolled. Verdicts are 4 weeks old. |
+| Model capability (30-day) | `Review by: 2026-08-26` | **Not yet due (2 days out) - but structurally doomed.** The next scheduled run is 2026-08-31, after the date, and has no web access. Without the toolkit fix or a manual web pass, this becomes the second overdue window on Wednesday. |
+
+### Systemic finding - fourth consecutive scheduled run hits the same wall
+
+`.ignore/dream-sequence-task.log` line 80 records `=== 2026-08-24T16:45:01 dream sequence start ===`. This run is that task. The three-item fix proposed on 2026-08-17 has **not** been applied - the same three blocks reproduce exactly. Item 3 is confirmed again by line 79: the 2026-08-17 half-run logged `exit code 0`.
+
+New evidence this run: the denial is not specific to the skill file. `Get-ChildItem` on `raw/`, `python` on the checker, and `WebSearch` were each refused independently. So widening the grant needs all three items, not just `--add-dir`.
 
 ## Summary (2026-08-17 run)
 
