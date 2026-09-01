@@ -2,7 +2,64 @@
 
 ## Last Lint Run
 
-2026-08-24 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+2026-08-31 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+
+## Summary (2026-08-31 run)
+
+Report: `outputs/briefs/2026-08-31-dream-sequence.md`.
+
+- **Phase 0 checker did NOT run, for the third run running.** `python ~/second-brain/scripts/check-invariants.py` was refused at the start and again at the end. The run is **formally incomplete** against its own contract. The checks below are hand-run `Grep`/`Bash` substitutes over the KB; they are real checks re-executed this run, but narrower than a checker pass.
+- **Phases 1-2 (raw ingestion, wiki folding) blocked again.** `ls raw/` was refused as targeting `~/Downloads/projects`, outside the allowed working directory. No raw file could be opened. Nothing was written under `raw/`.
+- New raw files processed: 0 (blocked, not "none pending").
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`).
+- Broken links: **0**. Every non-`http`, non-`#` `](target)` across the 37 wiki `.md` files was extracted with its containing file and resolved against the real tree: 16 concept pages, 14 source pages, 7 root maintenance files, `source_manifest.jsonl`. Every relative prefix is correct in every case - root files use bare `concepts/`|`sources/`, subdirectory files use `../`, sibling links are bare.
+- Orphaned pages: **0**. `index.md` lists all 16 concept pages (lines 5-10, 14-17, 21-25, 29) and all 14 source pages (lines 33-46).
+- Index repair: **none needed**.
+- Missing provenance: **0**. All 30 source and concept pages carry exactly one `Evidence tier:` line. 31 files match the string; the 31st is this file, with 2 prose occurrences.
+- Contradictions: **0 new** - nothing folded, so nothing new could contradict anything.
+- Duplicate candidates: **0 new** - no new pages created.
+- Retrieval defects: **0**. `Query Starting Points` in `index.md` still reaches every concept cluster.
+- Registry drift: **0**. `grep -c "raw/today_06082026/" wiki/processed.md` returns 0. The 2026-08-17 repair still holds.
+- Manifest: unchanged at 55 records, 51 carrying `processing_status` (31 `processed`, 20 `unprocessed`), 4 pre-dating the field. No status changed - see the `.vtt` finding below for why the change is now *evidenced* but still not *authorised*.
+- Stale claims: **2 windows OVERDUE.** The second one arrived exactly as the 2026-08-24 run predicted. See below.
+
+### Repairs made this run
+
+None were needed. Every invariant reachable from inside the KB was already clean. This run's products are two flags and one resolved question.
+
+### Correction to the recorded false positive
+
+The `](target)` link-scan false positive occurs at **`lint.md:15` (twice) and `lint.md:51`** - three occurrences, not the one recorded on 2026-08-24. All three are prose inside backtick code spans describing the link check itself. A scripted checker that strips code spans before scanning would raise none of them.
+
+### Stale claims - both windows are now overdue
+
+| Window | Date | State as of 2026-08-31 |
+|---|---|---|
+| Market / finance (7-day) | `Review by: 2026-08-03` | **28 days overdue.** Not re-verified - `WebSearch` was denied again. Date deliberately not rolled. Verdicts are 5 weeks old. |
+| Model capability (30-day) | `Review by: 2026-08-26` | **5 days overdue.** Passed on Wednesday with no capable run between the warning and the date, precisely as forecast on 2026-08-24. Not re-verified - same denial. Date deliberately not rolled. |
+
+Neither date was rolled forward. Rolling a date without a real check would relabel an unverified claim as verified, which is the single failure this file exists to prevent.
+
+### The `.vtt` question is now answered from inside the KB - and needs one decision, not another investigation
+
+Five consecutive runs recorded the 14 `.vtt` rows as an "undecidable hypothesis" requiring `raw/` access. That framing was wrong. The manifest and `processed.md` already contain the evidence, and this run assembled it without opening a single raw file:
+
+1. **They are 7 files, not 14.** The 14 rows are 7 pairs (`{id}.en-orig.vtt` / `{id}.en.vtt`); each pair shares one `sha256` and one `size_bytes`, so the two members are byte-identical. Seven distinct hashes across fourteen rows.
+2. **Each `.vtt` sits in a folder already folded.** Every one of the 7 video IDs - `ain0OoBx74A`, `hObRMv6qCi0`, `Hth_tLaC2j8`, `hzAcDU1FYDo`, `ktl8mNiWqMM`, `LztPaNmcWGU`, `P2HJEz3oqLs` - has a `processed.md` row (lines 14-20) dated 2026-06-08, naming the source and concept pages it produced.
+3. **The folded artifact was the cleaned text, not the caption file.** Each folder registers exactly four files: `{id}.info.json` and `transcript.clean.txt` (both `processing_status: processed`, 2026-06-08, `pages_touched` populated) plus the two `.vtt` rows (`unprocessed`, registered 2026-07-27). Example - `Hth_tLaC2j8`: `transcript.clean.txt` is 20,805 bytes and produced `wiki/sources/2026-06-08-claude-code-one-year.md`; the `.vtt` pair is 199,551 bytes each. That ~10x ratio is what stripping VTT cue headers, timestamps and auto-caption roll-up duplication produces.
+4. **The rows say so themselves.** Their registration note reads: "registered 2026-07-27: .vtt was wrongly skipped as unknown_extension before the 2026-07-21 allowlist fix." They were registered to close a scanner gap, not because new content arrived.
+
+**They were still not marked `processed`, and the reason is not access.** `HANDOFF.md` task 4 gives a standing instruction to open the files before changing any status. The evidence above establishes *identity* - same video, same folder, byte-identical pair - but not *derivation*: that `transcript.clean.txt` was produced from these captions with nothing dropped. Only opening the files settles that. Writing an unverified status into an append-only ledger to close a counter is the wrong trade, and overriding an explicit standing instruction is not a headless run's call.
+
+Strictly, `processed` may also be the wrong word: these files were never folded - a sibling derivative was. A `superseded` disposition would be more accurate. That is a schema decision for the user.
+
+**What changes:** this stops being a weekly re-investigation and becomes a one-line decision. See `wiki/open-threads.md` and `HANDOFF.md` task 4.
+
+### Systemic finding - fifth consecutive scheduled run, same wall
+
+`.ignore/dream-sequence-task.log` records `=== 2026-08-31T16:45:02 dream sequence start ===`. This run is that task. The three-item fix proposed on 2026-08-17 and repeated on 2026-08-24 has **not** been applied, so all three blocks reproduce exactly.
+
+**New evidence, and it corrects the 2026-08-24 diagnosis.** That run concluded the `python` denial was a command-approval gate on the out-of-KB checker path, implying `--add-dir` plus a path grant would clear it. This run tested that directly: a scratch script written **inside** the KB at `.ignore/lint-scratch.py` was refused too, while `python --version` ran fine. The gate is on **executing any python script**, wherever it lives. So the toolkit fix must allowlist the exact checker command string; putting the script inside an added directory will not help. (The 2026-08-17 note that "only `python --version` is auto-allowed" was right; the 2026-08-24 path-based reading of it was not.)
 
 ## Summary (2026-08-24 run)
 
