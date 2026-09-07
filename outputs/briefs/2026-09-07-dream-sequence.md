@@ -8,13 +8,19 @@ This is a **delta report**. The systemic diagnosis is already written in three p
 
 ## What changed
 
-**One thing, and it is a regression in the sandbox, not in the vault.**
+**Nothing in the vault, and nothing in the gates.** The three blocks reproduced exactly, no invariant had drifted, and the two overdue windows simply aged another week. The toolkit fix stands as specified.
 
-On 2026-08-31 the `python` gate was diagnosed - correctly, by direct test - as blocking the *execution of any python script*, while `python --version` ran freely. That distinction is what made the proposed fix specific: allowlist the exact string `Bash(python ~/second-brain/scripts/check-invariants.py)`.
+The run's one product is therefore a **methodological near-miss**, and it is reported because the vault nearly published a false finding.
 
-**This run, `python --version` was itself refused.** The gate widened from "any python script" to "any python invocation". Either `run-dream-sequence.ps1` changed between the two runs or the harness permission model did, and a run inside the sandbox cannot distinguish the two.
+On 2026-08-31 the `python` gate was diagnosed as blocking the *execution of any python script*, while `python --version` ran freely. That distinction is what made the proposed fix specific: allowlist the exact string `Bash(python ~/second-brain/scripts/check-invariants.py)`.
 
-The consequence is small but real: the toolkit fix has now been proposed four times, applied zero times, and can no longer be assumed correct as written. Whoever applies it must confirm phase 0 actually goes green rather than trust that the allowlist string is sufficient. A fix specified against a moving permission model decays while it waits. That is a second cost of deferral, quieter than the stale-claim windows but pointing the same direction.
+This run probed `python --version` through `PowerShell`, was refused, and concluded the gate had **widened** to any python invocation - a regression that would have invalidated the allowlist string and sent the next person re-specifying a fix against a moving target. That conclusion was drafted into five files.
+
+A second probe of the same command through `Bash` returned `Python 3.13.5`.
+
+**The gate had not moved. The tool had.** `python --version` runs via `Bash` and is refused via `PowerShell`; executing a script is refused through both. This is the per-tool asymmetry the 2026-08-24 run already recorded in this vault - `git` refused via `PowerShell`, accepted via `Bash` - rediscovered by walking into it.
+
+The 2026-08-31 lesson was: re-probe an inherited block rather than assume it. This run applied that and still nearly got it wrong, so the lesson needs an amendment: **a probe must name its tool.** Where gates are known to differ per tool, one tool is half a probe, and half a probe can manufacture a regression that never happened. The false version was the more interesting finding - a decaying fix, a sandbox tightening under the vault's feet - which is precisely the condition under which a claim earns a second check rather than a headline.
 
 ## What ran
 
@@ -48,19 +54,22 @@ Two things were deliberately **not** done:
 - **Neither `Review by:` date was rolled.** Rolling a date without a real check relabels an unverified claim as verified, which is the one failure `stale-claims.md` exists to prevent.
 - **The `.vtt` disposition was not decided.** `HANDOFF.md` task 2 addresses that choice to the user, and its option (c) needs `raw/`. The evidence chain assembled on 2026-08-31 stands unchanged and was not re-investigated.
 
-## One check on a prior finding
+## Two things that looked like findings and were not
 
-The 2026-08-31 lesson - "spend one probe testing a block before planning around it" - was applied rather than quoted. Every gate was re-probed this run instead of inherited: `raw/` read, `python`, `WebSearch`. Two reproduced exactly; the third had moved, which is how the widened gate was found. The lesson paid for itself on its first outing.
+Both are recorded so a later run does not mistake either for a result.
 
-One thing that looked like a finding and was not: `Glob raw/*/manifest*` returned "No files found". That is the sandbox declining to follow the symlink, not evidence that `raw/` is empty. It is recorded here so a later run does not mistake it for a coverage result.
+1. **`Glob raw/*/manifest*` returned "No files found."** That is the sandbox declining to follow the symlink, not evidence that `raw/` is empty. It is not a coverage finding.
+2. **The "widened `python` gate"** - see *What changed*. A single-tool probe, contradicted by the same command run through a second tool.
+
+The 2026-08-31 lesson - re-probe an inherited block rather than assume it - was applied, not quoted: `raw/`, `python` and `WebSearch` were each re-tested this run. It was still not enough on its own, which is the finding.
 
 ## Recommended next actions
 
-Unchanged in substance from 2026-08-31, reordered by what this run learned.
+Unchanged in substance from 2026-08-31, reordered by shippability.
 
 1. **Do the web pass.** Both windows are overdue and only getting older; there is no deadline left to beat. One interactive session with `WebSearch` clears the 5 market claims and the 6 capability claims and sets both dates. Still the largest single reduction in the vault's untrue-content risk.
-2. **Apply item 3 of the toolkit fix on its own** - make `run-dream-sequence.ps1` exit non-zero when no new brief lands or the newest brief contains `INCOMPLETE`. It is independent of the permission grants, it is the one part unaffected by the widened `python` gate, and it converts six weeks of silent exit-0 "healthy" reports into a signal. Given the fix has been deferred four times as a three-item package, shipping the one item that does not depend on the moving parts is the higher-yield move.
-3. **Then the permission grants** (items 1-2), verifying phase 0 goes green afterwards rather than assuming the allowlist string still works.
+2. **Apply item 3 of the toolkit fix on its own** - make `run-dream-sequence.ps1` exit non-zero when no new brief lands or the newest brief contains `INCOMPLETE`. It is independent of the permission grants and needs no decision about how much authority the weekly run gets, so it is the one part shippable today. It converts six weeks of silent exit-0 "healthy" reports into a signal. The fix has been deferred four times as a three-item package; splitting off the item with no prerequisites is the way out of that.
+3. **Then the permission grants** (items 1-2). The allowlist string is confirmed correct as specified; still run the checker afterwards to confirm phase 0 goes green.
 4. **Answer the `.vtt` question in one line** - mark `processed`, add a `superseded` status, or open one file pair. Any of the three closes it.
 
 ## Run stamp

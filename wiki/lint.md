@@ -22,9 +22,11 @@ Report: `outputs/briefs/2026-09-07-dream-sequence.md`. Sixth consecutive blocked
 - Stale claims: **2 windows OVERDUE**, now market **35 days** and capability **12 days**. Neither date rolled. See `stale-claims.md`.
 - `.vtt` disposition: unchanged, still awaiting the user's one-line decision. Not re-investigated - the 2026-08-31 evidence chain below stands.
 
-### New this run: the `python` gate widened
+### New this run: the `python` gate is unchanged - and a near-miss worth recording
 
-On 2026-08-31, `python --version` ran without a prompt and only python *scripts* were refused. **This run, `python --version` itself required approval.** Either `run-dream-sequence.ps1` changed between runs or the harness permission model did; a run inside the sandbox cannot tell which. Consequence for the toolkit fix: the proposed allowlist entry `Bash(python ~/second-brain/scripts/check-invariants.py)` may no longer be sufficient on its own, so whoever applies it should verify phase 0 actually goes green rather than assume the string is enough.
+**The gate did not move.** `python --version` runs via `Bash` and is refused via `PowerShell`. Executing a python script is refused through both. That is exactly the 2026-08-31 diagnosis, plus the per-tool asymmetry recorded on 2026-08-24 (`git` refused via `PowerShell`, accepted via `Bash`). The toolkit fix's allowlist string stands as specified.
+
+**The near-miss.** This run first probed `python --version` through `PowerShell` only, got a refusal, and drafted a finding that the gate had *widened* since 2026-08-31 - written into five files before a second probe through `Bash` disproved it. The 2026-08-31 lesson says to re-probe an inherited block rather than assume it. This run's addition: **a probe must name its tool.** When gates are known to differ per tool, one tool is half a probe, and half a probe can manufacture a regression that never happened. Recorded because the false version was more interesting than the true one, which is precisely when a claim needs the second check.
 
 ## Summary (2026-08-31 run)
 
