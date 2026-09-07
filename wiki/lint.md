@@ -2,7 +2,29 @@
 
 ## Last Lint Run
 
-2026-08-31 (dream sequence - lint-only run; phases 1-2 blocked, see below)
+2026-09-07 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-09-07 run)
+
+Report: `outputs/briefs/2026-09-07-dream-sequence.md`. Sixth consecutive blocked scheduled run. This is a **delta** entry - the systemic diagnosis is unchanged from 2026-08-31 below and is not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end, for the fourth run running. The run is **formally incomplete** against its own contract. Not green since 2026-07-27 (6 weeks).
+- **Phases 1-2 blocked again.** `raw/` unreadable (working-directory rule). 0 raw files processed - blocked, not "none pending". Nothing was written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`).
+- **Repairs needed this run: 0.** Nothing inside the KB had drifted.
+- Broken links: **0**. Scope: the 5 files changed since the last full 37-file hand-walk (`HANDOFF.md` + the 4 files the 2026-08-31 run wrote). 40 relative `](target)` links extracted and resolved against the real tree; all targets exist. No other file has changed since that walk (`git log --name-only`), so the 0 carries forward.
+- Orphaned pages: **0**. `index.md` links 30 unique targets - all 16 concept pages and all 14 source pages.
+- Missing provenance: **0**. 30/30 source and concept pages carry exactly one `Evidence tier` line; 31 files match the string, the 31st being this file with 3 prose occurrences.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`. The 2026-08-17 repair still holds.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed`, 4 pre-dating the field. Identical to the 2026-08-17, 08-24 and 08-31 counts. No status changed.
+- Contradictions / duplicates / retrieval defects: **0 new** - nothing folded.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE**, now market **35 days** and capability **12 days**. Neither date rolled. See `stale-claims.md`.
+- `.vtt` disposition: unchanged, still awaiting the user's one-line decision. Not re-investigated - the 2026-08-31 evidence chain below stands.
+
+### New this run: the `python` gate widened
+
+On 2026-08-31, `python --version` ran without a prompt and only python *scripts* were refused. **This run, `python --version` itself required approval.** Either `run-dream-sequence.ps1` changed between runs or the harness permission model did; a run inside the sandbox cannot tell which. Consequence for the toolkit fix: the proposed allowlist entry `Bash(python ~/second-brain/scripts/check-invariants.py)` may no longer be sufficient on its own, so whoever applies it should verify phase 0 actually goes green rather than assume the string is enough.
 
 ## Summary (2026-08-31 run)
 
