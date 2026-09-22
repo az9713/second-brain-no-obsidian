@@ -2,7 +2,45 @@
 
 ## Last Lint Run
 
-2026-09-07 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-09-21 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-09-21 run)
+
+Report: `outputs/briefs/2026-09-21-dream-sequence.md`. Ninth fire of the scheduled task; fifth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis below (2026-08-17 to 2026-09-07) is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` (requires approval) and via `PowerShell` (first call: parser timeout `pwsh timed out after 5000ms`, which is a harness fault not a gate reading; second call: requires approval). Not green since 2026-07-27, 56 days.
+- **Phases 1-2 blocked.** `raw/` unreadable through `Read`, `Glob` and `Bash ls`. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** `git status --short` showed the tree clean except `?? .codex/`; no tracked wiki file changed since 2026-09-07.
+- Broken links: **0**. Whole-tree scan this time, not 5-file: every relative Markdown link target in `wiki/` and `HANDOFF.md` extracted with counts (87 distinct targets), each resolved to one of 16 concept pages, 14 source pages, 7 root maintenance files, `source_manifest.jsonl`. The literal `](target)` appears 6 times, all backtick prose in this file - at lines 15, 39, 56, 96 (x2), 132 as numbered before this entry was prepended. The 2026-08-31 correction said 3; the count grew with the 2026-09-07 prose. Line numbers in this file shift with every prepended entry, so every line reference in this entry is "as of the start of the 2026-09-21 run" unless stated otherwise.
+- Orphaned pages: **0**. `index.md` links all 16 concept and 14 source pages.
+- Missing provenance: **0**. `Evidence tier` matches 34 times in 31 files: 30 pages with exactly 1; this file with 4 prose occurrences.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed`, 4 pre-field. Fifth identical count.
+- Contradictions / duplicates / retrieval defects: **0 new**.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **49 days**, capability **26 days**. Neither date rolled. Both verdict sets are 56 days old.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: three findings outside the wiki
+
+1. **The 2026-09-14 fire failed on a usage limit, not a gate.** `.ignore/dream-sequence-task.log` line 203 onward: start 16:45:01, `You've hit your session limit, resets 4:50pm (America/Los_Angeles)`, `SessionEnd hook ... Hook cancelled`, `exit code 1` at 16:45:19. No brief exists for 2026-09-14. First non-zero exit in the series, and it came from `claude.exe`, not from the wrapper's own logic. The wrapper passes a hard failure through and still reports exit 0 for a session that runs and writes `INCOMPLETE`. That is the exact gap `HANDOFF.md` task 3 item 3 closes. Also: this run's fire was logged at 17:27:00 against a 16:45 schedule; cause not determinable from inside the KB.
+2. **Untracked `.codex/hooks.json` at the KB root** (2026-09-19). Registers `guard-raw-write.py` as a `PreToolUse` hook for `Write|Edit|NotebookEdit|Bash|PowerShell` - the Codex twin of the `raw/` write guard in `.claude/settings.json`. Not in `.gitignore`. Committed by this run's `git add -A` per the run instruction; `.gitignore` not changed.
+3. **The `Review by: YYYY-MM-DD` pattern matched 14 lines in 4 files before this run, 12 of them prose.** Machine-checked: `stale-claims.md:19,31` at the start of the run, `stale-claims.md:24,36` after this run's banner rewrite. Prose: `stale-claims.md:5,7` (rewritten out this run), this file (6 lines, 7 matches, in the 2026-08-17 to 2026-08-31 entries), `log.md:16,17`, `open-threads.md:8`. The checker's scan scope is unreadable from here. If it scans all of `wiki/`, the web pass rolls two dates and the checker still fails on the 10 remaining prose copies. This entry deliberately writes "the pattern" rather than another literal. History was not rewritten; the web-pass session decides whether to edit those 10 lines or the regex.
+
+### Gate probes, named by tool and command string
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `python ~/second-brain/scripts/check-invariants.py` | refused | parser timeout, then refused |
+| `python --version` | ran (`Python 3.13.5`) | refused |
+| `git status --short` | ran | ran |
+| `git log --oneline -3` | ran | not probed |
+| `git -C <kb> log --name-only --format="== %h %ad %s" --date=short -n 3` | refused | not probed |
+| `ls <kb>/raw` | refused | not probed |
+| `WebSearch` | refused (schema loaded via `ToolSearch`, call denied) | n/a |
+
+The 2026-08-24 note "`git` refused via `PowerShell`" recorded no command string, so `git status --short` running via `PowerShell` today is not evidence a gate moved. Record command strings with every probe from now on.
 
 ## Summary (2026-09-07 run)
 

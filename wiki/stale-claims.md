@@ -1,12 +1,17 @@
 # Stale Claims
 
-## BOTH WINDOWS OVERDUE - re-flagged 2026-09-07 (dream run)
+## BOTH WINDOWS OVERDUE - re-flagged 2026-09-21 (dream run)
 
-**The 7-day market/finance window is 35 days past due.** Its `Review by: 2026-08-03` date passed and the five claims below have still **not** been re-verified. Four consecutive headless runs (2026-08-17, 2026-08-24, 2026-08-31, 2026-09-07) were each denied `WebSearch`. The date remains deliberately **not** rolled forward - moving it without a real check would launder an unverified claim as verified. Those verdicts are now **6 weeks old**.
+| Window | Due date | Days overdue on 2026-09-21 | Verdict age | Runs that flagged it without web access |
+|---|---|---|---|---|
+| Market / finance (7-day), 5 claims | 2026-08-03 | **49** | 56 days (verdicts dated 2026-07-27) | 2026-08-17, 08-24, 08-31, 09-07, 09-21 |
+| Model capability (30-day), 6 claims | 2026-08-26 | **26** | 56 days (verdicts dated 2026-07-27) | 2026-08-31, 09-07, 09-21 |
 
-**The 30-day model-capability window is 12 days past due, and it went overdue on schedule.** `Review by: 2026-08-26` passed on 2026-08-26. The 2026-08-24 run forecast this exactly: it flagged that the date fell before the next scheduled run (2026-08-31) and that the run would have no web access. Both halves held. This is the vault's second overdue window, produced by the same mechanism as the first, after a week of advance warning that no process could act on. The six capability verdicts below are now **6 weeks old** and were **not** re-verified on 2026-08-31 or 2026-09-07. That date is also deliberately not rolled.
+Neither date has been rolled. Rolling a date without a real check relabels an unverified claim as verified, which is the one failure this file exists to prevent. The 2026-09-14 scheduled run produced no brief at all (session limit, see `lint.md`), so no run looked at these tables between 2026-09-07 and 2026-09-21.
 
-**What clears this:** one interactive session with `WebSearch` can re-verify both tables at once - 5 market claims and 6 capability claims. Set new `Review by:` dates only after real checks. Until then, treat every verdict in both tables as a 2026-07-27 snapshot, not a current reading.
+**What clears this:** one interactive session with `WebSearch` re-verifies both tables - 11 claims - and sets two new dates. Until then, every verdict below is a 2026-07-27 snapshot, not a current reading.
+
+**Before rolling the dates, confirm the checker's scan scope.** The machine-checked lines are line 24 (market) and line 36 (capability) of this file, as of the end of the 2026-09-21 run. The same date pattern also appears as historical prose in `lint.md` (6 lines, 7 matches), `log.md` (2 lines) and `open-threads.md` (1 line). If the checker scans all of `wiki/` rather than this file, those 10 prose lines fail it even after the two real dates are rolled. This banner was rewritten on 2026-09-21 without the pattern for that reason.
 
 ## Current Status
 
@@ -16,7 +21,7 @@ Review-date convention: lines matching `Review by: YYYY-MM-DD` are machine-check
 
 ## Re-Verified 2026-07-27 - Market / finance / structure claims (7-day policy)
 
-Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (35 days); flagged 2026-08-17, 2026-08-24, 2026-08-31 and again 2026-09-07, still not re-verified (no web access in any of the four headless runs).** Every verdict in this table is as of 2026-07-27 and is now 6 weeks old.
+Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (49 days on 2026-09-21); flagged 2026-08-17, 08-24, 08-31, 09-07 and 09-21, still not re-verified (no web access in any of the five headless runs; the 2026-09-14 run produced no brief).** Every verdict in this table is as of 2026-07-27 and is 56 days old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|
@@ -28,7 +33,7 @@ Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (35 da
 
 ## Re-Verified 2026-07-27 - Model-capability claims (30-day policy)
 
-Next scheduled check - Review by: 2026-08-26 - **OVERDUE since 2026-08-26 (12 days); passed unattended as forecast on 2026-08-24, flagged 2026-08-31 and again 2026-09-07, not re-verified (`WebSearch` denied both runs). See the banner at the top of this file.** Every verdict in this table is as of 2026-07-27 and is now 6 weeks old.
+Next scheduled check - Review by: 2026-08-26 - **OVERDUE since 2026-08-26 (26 days on 2026-09-21); passed unattended as forecast on 2026-08-24, flagged 2026-08-31, 09-07 and 09-21, not re-verified (`WebSearch` denied in all three runs). See the banner at the top of this file.** Every verdict in this table is as of 2026-07-27 and is 56 days old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|
