@@ -10,7 +10,7 @@ This is a **delta report**. The systemic diagnosis is written in the four prior 
 
 Three events. None of them is inside the wiki.
 
-**1. The 2026-09-14 scheduled run did not start a session.** The log records the start at 16:45:01, then the message `You've hit your session limit, resets 4:50pm (America/Los_Angeles)`, a `SessionEnd hook ... Hook cancelled` error, and `exit code 1` at 16:45:19. No brief exists for 2026-09-14. This is the first fire in the series that failed on a usage limit rather than on a permission gate. It is also the first fire that exited non-zero. The exit code came from `claude.exe` itself. The wrapper still exits 0 when a session runs and writes an `INCOMPLETE` brief, so the wrapper reports a hard failure and does not report a blocked run. That is direct evidence for `HANDOFF.md` task 3, item 3.
+**1. The 2026-09-14 scheduled run did not start a session.** The log records the start at 16:45:01, then the message `You've hit your session limit, resets 4:50pm (America/Los_Angeles)`, a `SessionEnd hook ... Hook cancelled` error, and `exit code 1` at 16:45:19. No brief exists for 2026-09-14. This is the first fire whose recorded cause is not a permission gate (the 2026-07-27 fire has no recorded cause). It is also the first fire that exited non-zero; the six fires from 2026-08-03 to 2026-09-07 all logged exit 0. The exit code came from `claude.exe` itself. The wrapper still exits 0 when a session runs and writes an `INCOMPLETE` brief, so the wrapper reports a hard failure and does not report a blocked run. That is direct evidence for `HANDOFF.md` task 3, item 3.
 
 **2. A new untracked file sits at the KB root:** `.codex/hooks.json`, dated 2026-09-19. It registers `python -c \"import os,runpy;runpy.run_path(os.path.expanduser('~/second-brain/scripts/guard-raw-write.py'),run_name='__main__')\"` as a `PreToolUse` hook for `Write|Edit|NotebookEdit|Bash|PowerShell`. It is the Codex-harness twin of the `raw/` write guard in `.claude/settings.json`. It is not covered by `.gitignore`. The run instruction is `git add -A`, so this run's `Dream` commit includes it. `.gitignore` was not changed.
 
@@ -20,15 +20,17 @@ Three events. None of them is inside the wiki.
 
 | Fire | Start | Result |
 |---|---|---|
-| 2026-07-27 | 16:55:12 | start logged, no finish |
+| 2026-07-27 | 16:55:12 | start logged, no finish, no exit code, no recorded cause |
 | 2026-08-03 | 16:50:31 | asked for permission, exit 0 |
 | 2026-08-10 | 16:45:01 | asked for permission, exit 0 |
 | 2026-08-17 | 16:45:04 | lint-only brief, exit 0 |
-| 2026-08-24 | 16:45:01 | lint-only brief |
-| 2026-08-31 | 16:45:02 | lint-only brief |
-| 2026-09-07 | 16:45:01 | lint-only brief |
+| 2026-08-24 | 16:45:01 | lint-only brief, exit 0 |
+| 2026-08-31 | 16:45:02 | lint-only brief, exit 0 |
+| 2026-09-07 | 16:45:01 | lint-only brief, exit 0 |
 | 2026-09-14 | 16:45:01 | session limit, no brief, exit 1 |
 | 2026-09-21 | 17:27:00 | this run, lint-only brief |
+
+Exit codes read with `grep -a "exit code" .ignore/dream-sequence-task.log` (the log mixes UTF-16 output, so a plain `grep` reports a binary file). 2026-09-14 is the only non-zero exit recorded. It is the first failure whose recorded cause is not a permission gate; the 2026-07-27 fire has no recorded cause. `Get-ScheduledTaskInfo` via `PowerShell` was refused, so the 17:27 start remains unexplained.
 
 9 fires. 0 complete runs. 5 lint-only briefs. 4 fires with no brief. Last complete run: 2026-07-21 (manual). Last green checker: 2026-07-27 (manual), 56 days ago.
 
