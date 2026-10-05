@@ -2,7 +2,46 @@
 
 ## Last Lint Run
 
-2026-09-21 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-10-05 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-10-05 run)
+
+Report: `outputs/briefs/2026-10-05-dream-sequence.md`. Eleventh fire of the scheduled task; sixth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-09-21 entries below) is unchanged and not restated. Line numbers in this entry are as of the start of the 2026-10-05 run.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 70 days.
+- **Phases 1-2 blocked.** `raw/` unreadable (`Glob` on `~\Downloads\projects\today_06082026` refused). 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md`, `.gitignore` and the brief.
+- **Repairs needed: 0.** `git status --short` showed only `?? .serena/` (see finding 2); no tracked file changed since the 2026-09-21 commits.
+- Broken links: **0**. Whole-tree scan of `wiki/` and `HANDOFF.md`: 86 distinct resolvable target strings (37 from root-level `wiki/*.md`, 49 from `concepts/` and `sources/`), every one an existing file - 16 concept pages, 14 source pages, 7 root maintenance files, `source_manifest.jsonl`. Bare sibling links sit only in the correct folder (0 bare source names in `concepts/`, 0 bare concept names in `sources/`). The prose literal `](target)` matches 7 times on 6 lines of this file (15, 53, 77, 94 x2, 134, 170). The 2026-09-21 run counted 87 distinct targets. No tracked file changed between the two runs, so the difference of 1 is a counting-method difference (most likely the prose literal), not a removed link. `HANDOFF.md` has 0 Markdown links.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line; this file has 5 prose occurrences (was 4).
+- Registry drift: **0**. `processed.md` has 14 data rows; 0 hits for `raw/today_06082026/`.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed` (6 superseded herk duplicates + 14 `.vtt`), 4 pre-field. Sixth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **63 days**, capability **40 days**. Neither date rolled. Both verdict sets are 70 days old.
+- Review-date pattern count: 12 hits in `wiki/` (2 machine-checked at `stale-claims.md:24,36`, 10 prose in this file, `log.md`, `open-threads.md`), unchanged by this run. This entry adds no new literal.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: two findings outside the wiki
+
+1. **The 2026-09-28 fire failed on a session limit, and the reset time moved.** `.ignore/dream-sequence-task.log`: start 16:45:01, `You've hit your session limit` with reset `7pm (America/Los_Angeles)`, `exit code 1` at 16:45:14, no brief. The 2026-09-14 fire reset at 16:50. The two reset times are 2 h 10 min apart, so the reset boundary is not fixed. A fixed later start time does not avoid the collision. Only a retry after the reset time parsed from the message is robust. The 2026-10-05 fire started on schedule at 16:45:02.
+2. **`.serena/` appeared untracked at the KB root at 16:45 today.** The `serena` MCP server created it when this session connected (`project.yml`, `project.local.yml`, its own `.gitignore`, empty `memories/`). It is a session artifact, not KB content, and the remote `second-brain-no-obsidian` is a public snapshot. This run added one line, `.serena/`, to `.gitignore` under "OS and editor noise", so `git add -A` does not commit it. This differs from the `.codex/hooks.json` precedent (2026-09-21), which was a user-written guard file. Reverse by deleting that line.
+
+### Gate probes, named by tool and command string
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("requires approval") | refused ("requires approval") |
+| same, chained (`cd <kb> && ... ; echo "EXIT=$?"` / `; "EXIT=$LASTEXITCODE"`) | refused | rejected by the parser ("expandable strings with embedded expressions") - not a gate reading |
+| `Read` on the toolkit `second-brain-dream-sequence/SKILL.md` | refused (permission) | n/a |
+| `ls <toolkit> <toolkit>/scripts <toolkit>/.claude/skills/second-brain-dream-sequence 2>&1 \| head -50` | refused | not probed |
+| `Glob *` in `~\Downloads\projects\today_06082026` | refused (permission) | n/a |
+| `WebSearch` | refused after `ToolSearch` loaded the schema | n/a |
+| `git status --short`, `git log --oneline -3`, `git remote -v`, `tail`, `wc`, `grep`, `cat` inside the KB | ran | not probed |
+| `for f in ...; do ... done` link loop; `sed 's/^](//; ...'`; `awk -F:`; `grep -v ':0$'` | refused ("variable can't be checked" / "requires approval") | not probed |
+
+`python --version` was not probed this run. Hand-lint pipelines in this harness must use `grep -o`, `sort`, `uniq -c` and `wc` only; loops, `sed` substitutions and `awk` are refused.
 
 ## Summary (2026-09-21 run)
 

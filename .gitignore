@@ -3,6 +3,7 @@
 Thumbs.db
 *.tmp
 *.bak
+.serena/
 
 # Local-only source dumps
 .ignore/
