@@ -2,7 +2,48 @@
 
 ## Last Lint Run
 
-2026-10-05 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-10-12 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-10-12 run)
+
+Report: `outputs/briefs/2026-10-12-dream-sequence.md`. Twelfth fire of the scheduled task; seventh lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-09-21 entries below) is unchanged and not restated. Line numbers in this entry are as of the start of the 2026-10-12 run.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 77 days.
+- **Phases 1-2 blocked.** `raw/` unreadable (`Glob *` on `~\Downloads\projects` refused). 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** `git status --short` returned nothing; HEAD is `6b72d6a` (the 2026-10-05 commit). No tracked file changed between the two runs.
+- Broken links: **0**. `grep -rhoE` over `wiki/` returns 88 distinct strings. 86 are real targets, each an existing file (16 concept pages, 14 source pages, 7 root maintenance files, `source_manifest.jsonl`), the same 86 as on 2026-10-05. The other 2 are prose in this file: the `](target)` literal (8 matches; 7 on 2026-10-05, the extra one is in the 2026-10-05 entry itself) and a fragment of the `sed` command string in the 2026-10-05 gate table. Bare source-name links occur only in 2 files under `sources/`; bare concept-name links only in 13 files under `concepts/`.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file has 6 prose lines with the string.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed`, 4 pre-field. Seventh identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **70 days**, capability **47 days**. Neither date rolled. Both verdict sets are 77 days old.
+- Review-date pattern: unchanged. `Grep` count mode reports 11 **lines** in 4 files (`lint.md` 6, `log.md` 2, `open-threads.md` 1, `stale-claims.md` 2 at lines 24 and 36). The 2026-10-05 figure of 12 counted **matches** (`lint.md` has 6 lines with 7 matches). Same content, different unit. This entry adds no new literal.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: three findings outside the wiki
+
+1. **The Bash gate reads the path string, not the resolved folder.** `tail -n 40 ~/Downloads/second-brain/.ignore/dream-sequence-task.log` was refused with "may only read the end of files from the allowed working directories ... '~\Downloads\second-brain'", although the file is inside that folder. `git -C ~/Downloads/second-brain status --short` was refused; `git status --short` with no path ran. The POSIX `/c/...` form of a KB path is not recognised as inside the KB. This likely also explains the chained `cd <kb> && ...` refusals recorded on 2026-09-21 and 2026-10-05. In `Bash`, use paths relative to the KB root.
+2. **The 2026-10-05 INCOMPLETE run logged `exit code 0`** (`.ignore/dream-sequence-task.log` line 320, at 17:00:19). Second direct confirmation, after 2026-08-17, that the wrapper reports success for a run whose own brief says `INCOMPLETE` (`HANDOFF.md` task 3 item 3).
+3. **This fire started late.** Log line 321: `=== 2026-10-12T17:06:47 dream sequence start ===`, 21 min 47 s after the 16:45 schedule. Second late start after 2026-09-21 (17:27:00). Cause not determinable from inside the KB.
+
+### Gate probes, named by tool and command string
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `Read` on the toolkit `second-brain-dream-sequence/SKILL.md` | refused (permission) | n/a |
+| `cd ~/Downloads/second-brain && python ~/second-brain/scripts/check-invariants.py; echo "exit=$?"` | refused (both parts "require approval") | n/a |
+| `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("requires approval"), at the start and at the end | refused ("requires approval") |
+| `python --version` | ran (`Python 3.13.5`) | not probed |
+| `git -C ~/Downloads/second-brain status --short` | refused ("requires approval") | not probed |
+| `git status --short`, `git log --oneline -3` | ran | not probed |
+| `tail -n 40 ~/Downloads/second-brain/.ignore/dream-sequence-task.log` | refused (path read as outside the allowed directory) | n/a |
+| `grep -rhoE ... wiki \| sort \| uniq -c`, `grep -c`, `wc -l` with relative paths | ran | n/a |
+| `Glob *` in `~\Downloads\projects` | refused (permission) | n/a |
+| `WebSearch` (query: Nvidia market capitalization October 2026) | refused after `ToolSearch` loaded the schema | n/a |
+| `Skill` `dream-sequence` | loaded; it only points at the unreadable toolkit `SKILL.md` | n/a |
 
 ## Summary (2026-10-05 run)
 
