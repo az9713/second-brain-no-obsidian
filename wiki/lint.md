@@ -2,7 +2,49 @@
 
 ## Last Lint Run
 
-2026-10-12 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-10-19 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-10-19 run)
+
+Report: `outputs/briefs/2026-10-19-dream-sequence.md`. Thirteenth fire of the scheduled task (log line 359, `2026-10-19T16:45:01`, on time); eighth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-09-21 entries below) is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 84 days.
+- **Phases 1-2 blocked.** `raw/` still resolves outside the allowed directory (`ls raw` refused). Its contents are unknown to this run. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `dcb09eb`. The two 2026-10-12 commits (`6c569e5` 17:13:02, `dcb09eb` 17:15:02) are that run's brief and its own correction, not a defect. The only uncommitted changes at start were the owner's: `README.md` (modified) and `MOVE_NOTE_2026-10-15.md` (untracked). This run's `git add -A` commits both, as instructed. To reverse: `git checkout HEAD~1 -- README.md` and delete `MOVE_NOTE_2026-10-15.md` from the index with `git rm --cached`.
+- Broken links: **0**. `grep -rhoE` over `wiki/` returns 88 distinct non-http strings: the same 86 real targets as on 2026-10-12, plus the 2 prose strings in this file. Bare source-name links occur only in 2 files under `sources/`; bare concept-name links only in 13 files under `concepts/`; bare root-file links only in 4 root files (`contradictions.md`, `index.md`, `lint.md`, `open-threads.md`).
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file has 7 prose lines with the string at the start of this run (6 + 1 from the 2026-10-12 entry, as forecast); this entry adds 1, so the next run will count 8.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - field `processing_status`: 31 `processed`, 20 `unprocessed`, 4 records without the field. Eighth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`. New risk, from the owner's 2026-10-15 `README.md` section: `~\Downloads\projects` is planned for deletion. After that, `raw/` is a dead junction, and the 5 `raw/` paths cited by wiki pages resolve only if restored from `D:\Downloads_projects_10142026`. 2 of the 5 (`raw/inbox`, `raw/today_06082026`) are not in that backup. The table is in `README.md`.
+- Stale claims: **2 windows OVERDUE** - market **77 days**, capability **54 days**. Neither date rolled. Both verdict sets are 84 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files (`lint.md` 6, `log.md` 2, `open-threads.md` 1, `stale-claims.md` 2 at lines 24 and 36). This entry adds no new literal.
+- Link-literal count: the placeholder link literal quoted in earlier entries (link syntax around the word `target`) has 10 matches at the start of this run - 9 in this file, 1 in `log.md` (from the 2026-10-12 log entry). The 2026-10-12 forecast of 9 counted this file only. Not drift. This entry adds none.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision. Option (c) (open one file pair) depends on `projects` still existing.
+
+### New this run: three findings outside the wiki
+
+1. **The 2026-10-12 INCOMPLETE run logged `exit code 0`** (log line 358, 17:15:21). Third direct confirmation, after 2026-08-17 and 2026-10-05, that the wrapper reports success for a run whose own brief says `INCOMPLETE` (`HANDOFF.md` task 3 item 3).
+2. **`raw/` is about to lose its target.** The owner's 2026-10-15 `README.md` section and `MOVE_NOTE_2026-10-15.md` record that the KB was moved into `projects` and back on 2026-10-15, that `raw/` is a junction to `~\Downloads\projects`, and that `projects` is planned for deletion after a backup to `D:`. The README says: do not run the dream sequence or `capture-folder` against an empty `projects`. This run did not read `raw/` (gate), so it did not act against that rule.
+3. **Two `raw/` probes gave different shapes of answer.** `Glob raw/*` returned "No files found"; `ls raw` via `Bash` was refused as outside the allowed directory. The refusal proves only that the junction still resolves outside the KB. The empty `Glob` result does not show that `raw/` is empty: `Glob` may not follow junctions, or the gate may return empty without an error. Earlier runs globbed `~\Downloads\projects` directly, so their row is not comparable.
+
+### Gate probes, named by tool and command string
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `Read` on the toolkit `second-brain-dream-sequence/SKILL.md` | refused (permission) | n/a |
+| `cd ~/Downloads/second-brain && python ~/second-brain/scripts/check-invariants.py; echo "EXIT=$?"` | refused (`python` and `echo` parts "require approval") | n/a |
+| `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("requires approval"), at the start and at the end | refused ("requires approval") |
+| `python --version` | ran (`Python 3.13.5`) | not probed |
+| `ls raw` | refused (outside the allowed directory) | n/a |
+| `Test-Path ~\Downloads\projects` | n/a | refused (outside the allowed directory) |
+| `Glob raw/*` in the KB | "No files found" (not a refusal; not evidence that `raw/` is empty) | n/a |
+| `git status --short`, `git log -4 --stat`, `git diff README.md` | ran | not probed |
+| `grep`, `wc`, `sort`, `uniq` pipelines with relative paths | ran | n/a |
+| `WebSearch` (query: Nvidia market capitalization October 2026) | refused after `ToolSearch` loaded the schema | n/a |
+| `Skill` `dream-sequence` | loaded; it only points at the unreadable toolkit `SKILL.md` | n/a |
 
 ## Summary (2026-10-12 run)
 
