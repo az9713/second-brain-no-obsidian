@@ -2,7 +2,45 @@
 
 ## Last Lint Run
 
-2026-10-19 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-10-26 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-10-26 run)
+
+Report: `outputs/briefs/2026-10-26-dream-sequence.md`. Fourteenth fire of the scheduled task (log line 388, `2026-10-26T16:58:50`, 13 min 50 s after the 16:45 schedule); ninth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-10-19 entries below) is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 91 days.
+- **Phases 1-2 blocked.** `ls raw` via `Bash` refused with the same wording as on 2026-10-19; `Glob` on `~\Downloads\projects` refused. The junction still resolves outside the KB. This run cannot tell whether `projects` was deleted. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `8f51f08` (the 2026-10-19 commit). `git status --short` returned nothing, so no owner file is swept into this run's commit.
+- Broken links: **0**. 88 distinct non-http strings, the same 86 real targets plus the same 2 prose strings in this file.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file had 8 prose lines with the string at the start of this run, as forecast; this entry adds 1, so the next run will count 9.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - field `processing_status`: 31 `processed`, 20 `unprocessed`, 4 records without the field. Ninth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`. The 2026-10-19 risk (planned delete of `projects`) is unchanged and unverifiable from this run.
+- Stale claims: **2 windows OVERDUE** - market **84 days**, capability **61 days**. Neither date rolled. Both verdict sets are 91 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files (`lint.md` 6, `log.md` 2, `open-threads.md` 1, `stale-claims.md` 2 at lines 24 and 36). This entry adds no new literal.
+- Link-literal count: the placeholder link literal around the word `target` has 10 matches (9 in this file, 1 in `log.md`), the same as on 2026-10-19. This entry adds none.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: one finding outside the wiki
+
+1. **The 2026-10-19 INCOMPLETE run logged `exit code 0`** (log line 387, 16:54:02). Fourth direct confirmation, after 2026-08-17, 2026-10-05 and 2026-10-12, that the wrapper reports success for a run whose own brief says `INCOMPLETE` (`HANDOFF.md` task 3 item 3).
+
+### Gate probes, named by tool and command string
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `Read` on the toolkit `second-brain-dream-sequence/SKILL.md` | refused (permission) | n/a |
+| `cd ~/Downloads/second-brain && python ~/second-brain/scripts/check-invariants.py; echo "EXIT=$?"` | refused (`python` and `echo` parts "require approval") | n/a |
+| `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("requires approval"), at the start and at the end | refused ("requires approval") |
+| `ls raw` | refused (outside the allowed directory) | n/a |
+| `Glob *` on `~\Downloads\projects` | refused (permission) | n/a |
+| `WebSearch` (query: BofA fund manager survey October 2026 most crowded trade) | refused after `ToolSearch` loaded the schema | n/a |
+| `Skill` `dream-sequence` | loaded; it only points at the unreadable toolkit `SKILL.md` | n/a |
+| one multi-line lint command with `echo`, `ls wiki/concepts` and `grep -v ':0$'` / `grep -v ':1$'` filters | refused (those parts "require approval"); re-run as single commands, which ran | n/a |
+| single `grep`, `wc`, `sort`, `uniq` pipelines with relative paths | ran | n/a |
 
 ## Summary (2026-10-19 run)
 

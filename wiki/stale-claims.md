@@ -1,13 +1,13 @@
 # Stale Claims
 
-## BOTH WINDOWS OVERDUE - re-flagged 2026-10-19 (dream run)
+## BOTH WINDOWS OVERDUE - re-flagged 2026-10-26 (dream run)
 
-| Window | Due date | Days overdue on 2026-10-19 | Verdict age | Runs that flagged it without web access |
+| Window | Due date | Days overdue on 2026-10-26 | Verdict age | Runs that flagged it without web access |
 |---|---|---|---|---|
-| Market / finance (7-day), 5 claims | 2026-08-03 | **77** | 84 days (verdicts dated 2026-07-27) | 2026-08-17, 08-24, 08-31, 09-07, 09-21, 10-05, 10-12, 10-19 |
-| Model capability (30-day), 6 claims | 2026-08-26 | **54** | 84 days (verdicts dated 2026-07-27) | 2026-08-31, 09-07, 09-21, 10-05, 10-12, 10-19 |
+| Market / finance (7-day), 5 claims | 2026-08-03 | **84** | 91 days (verdicts dated 2026-07-27) | 2026-08-17, 08-24, 08-31, 09-07, 09-21, 10-05, 10-12, 10-19, 10-26 |
+| Model capability (30-day), 6 claims | 2026-08-26 | **61** | 91 days (verdicts dated 2026-07-27) | 2026-08-31, 09-07, 09-21, 10-05, 10-12, 10-19, 10-26 |
 
-Neither date has been rolled. Rolling a date without a real check relabels an unverified claim as verified, which is the one failure this file exists to prevent. The 2026-09-14 and 2026-09-28 scheduled runs produced no brief at all (session limit both times, see `lint.md`), so no run looked at these tables between 2026-09-07 and 2026-09-21, or between 2026-09-21 and 2026-10-05. The 2026-10-12 and 2026-10-19 runs were refused `WebSearch` again.
+Neither date has been rolled. Rolling a date without a real check relabels an unverified claim as verified, which is the one failure this file exists to prevent. The 2026-09-14 and 2026-09-28 scheduled runs produced no brief at all (session limit both times, see `lint.md`), so no run looked at these tables between 2026-09-07 and 2026-09-21, or between 2026-09-21 and 2026-10-05. The 2026-10-12, 2026-10-19 and 2026-10-26 runs were refused `WebSearch` again.
 
 **What clears this:** one interactive session with `WebSearch` re-verifies both tables - 11 claims - and sets two new dates. Until then, every verdict below is a 2026-07-27 snapshot, not a current reading.
 
@@ -21,7 +21,7 @@ Review-date convention: lines matching `Review by: YYYY-MM-DD` are machine-check
 
 ## Re-Verified 2026-07-27 - Market / finance / structure claims (7-day policy)
 
-Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (77 days on 2026-10-19); flagged 2026-08-17, 08-24, 08-31, 09-07, 09-21, 10-05, 10-12 and 10-19, still not re-verified (no web access in any of the eight headless runs; the 2026-09-14 and 2026-09-28 runs produced no brief).** Every verdict in this table is as of 2026-07-27 and is 84 days old.
+Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (84 days on 2026-10-26); flagged 2026-08-17, 08-24, 08-31, 09-07, 09-21, 10-05, 10-12, 10-19 and 10-26, still not re-verified (no web access in any of the nine headless runs; the 2026-09-14 and 2026-09-28 runs produced no brief).** Every verdict in this table is as of 2026-07-27 and is 91 days old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|
@@ -33,7 +33,7 @@ Next scheduled check - Review by: 2026-08-03 - **OVERDUE since 2026-08-03 (77 da
 
 ## Re-Verified 2026-07-27 - Model-capability claims (30-day policy)
 
-Next scheduled check - Review by: 2026-08-26 - **OVERDUE since 2026-08-26 (54 days on 2026-10-19); passed unattended as forecast on 2026-08-24, flagged 2026-08-31, 09-07, 09-21, 10-05, 10-12 and 10-19, not re-verified (`WebSearch` denied in all six runs). See the banner at the top of this file.** Every verdict in this table is as of 2026-07-27 and is 84 days old.
+Next scheduled check - Review by: 2026-08-26 - **OVERDUE since 2026-08-26 (61 days on 2026-10-26); passed unattended as forecast on 2026-08-24, flagged 2026-08-31, 09-07, 09-21, 10-05, 10-12, 10-19 and 10-26, not re-verified (`WebSearch` denied in all seven runs). See the banner at the top of this file.** Every verdict in this table is as of 2026-07-27 and is 91 days old.
 
 | Claim | Source | Verdict 2026-07-27 |
 |---|---|---|
