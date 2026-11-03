@@ -2,7 +2,48 @@
 
 ## Last Lint Run
 
-2026-10-26 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-11-02 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-11-02 run)
+
+Report: `outputs/briefs/2026-11-02-dream-sequence.md`. Fifteenth fire of the scheduled task (log line 456, `2026-11-02T16:50:28`, 5 min 28 s after the 16:45 schedule); tenth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-10-19 entries below) is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 98 days.
+- **Phases 1-2 blocked.** `ls raw` via `Bash` refused with the same wording as on 2026-10-26; `Glob` on `~\Downloads\projects` refused. These are permission results. They show neither that `projects` exists nor that it was deleted. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `49189ea` (the 2026-10-26 commit). `git status --short` returned nothing, so no owner file is swept into this run's commit.
+- Broken links: **0**. Method: `grep -ohE` over `wiki/*.md`, `wiki/concepts/*.md` and `wiki/sources/*.md` gave 88 distinct non-http strings. Each one was matched by hand against the directory listing of `wiki/`, because the shell loop that tests each path was refused. 86 are real targets. The other 2 are prose strings in this file. A second `Grep` over `README.md`, `HANDOFF.md`, the move note, `docs/` and `templates/` gave 11 links; all resolve to the 5 files in `docs/`. `outputs/` was not scanned.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file had 9 prose lines with the string at the start of this run, as forecast; this entry adds 1, so the next run will count 10.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - field `processing_status`: 31 `processed`, 20 `unprocessed`, 4 records without the field. Tenth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **91 days**, capability **68 days**. Neither date rolled. Both verdict sets are 98 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files (`lint.md` 6, `log.md` 2, `open-threads.md` 1, `stale-claims.md` 2 at lines 24 and 36). This entry adds no new literal.
+- Link-literal count: the placeholder link literal around the word `target` has 10 matches on 9 lines (`lint.md` 9 matches on 8 lines, `log.md` 1 on 1). Count mode gives 9 and `-o` mode gives 10. The figure is unchanged from 2026-10-26. This entry adds none.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: two findings outside the wiki
+
+1. **The 2026-10-26 INCOMPLETE run logged `exit code 0`** (log line 455, 17:11:39). Fifth direct confirmation, after 2026-08-17, 2026-10-05, 2026-10-12 and 2026-10-19, that the wrapper reports success for a run whose own brief says `INCOMPLETE` (`HANDOFF.md` task 3 item 3).
+2. **`Hook cancelled` appears on 13 lines of `.ignore/dream-sequence-task.log`**, from line 9 to line 454. Lines 447 to 454 (the 2026-10-26 session) name two `SessionEnd` hooks: `~\mms\scripts\capture-session-end.ps1` and a plugin `session-lifecycle-hook.mjs`. So this is not new. The 2026-09-21 run quoted the phrase once, for the 2026-09-14 fire (the `SessionEnd hook ... Hook cancelled` text in the 2026-09-21 entry below and at line 13 of its brief). It did not report it as a finding, and no earlier report names either hook. This run did not read the other 10 lines or the two hooks. It cannot say whether MMS lost the session capture. Search caution: the session text in this log is UTF-16, so a plain ASCII `grep` for the phrase finds 0 lines. Use a pattern that allows a byte between letters.
+
+### Gate probes, named by tool and command string (2026-11-02)
+
+| Command | `Bash` | `PowerShell` |
+|---|---|---|
+| `Read` on the toolkit `second-brain-dream-sequence/SKILL.md` | refused (permission) | n/a |
+| `python ~/second-brain/scripts/check-invariants.py; echo "exit=$?"` | refused (`python` and `echo` parts "require approval") | n/a |
+| `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("requires approval"), at the start and at the end | refused ("requires approval"), at the start |
+| `ls raw` | refused (outside the allowed directory) | n/a |
+| `Glob *` on `~\Downloads\projects` | refused (permission) | n/a |
+| `WebSearch` (query: BofA fund manager survey October 2026 most crowded trade) | refused after `ToolSearch` loaded the schema | n/a |
+| `Skill` `dream-sequence` | loaded; it only points at the unreadable toolkit `SKILL.md` | n/a |
+| shell `for` loop that tests each link path with `[ -e ... ]` | refused ("A variable in this command can't be checked") | n/a |
+| `grep -n "=== 2026-1"` on the task log | ran, but returned only "Binary file matches"; `grep -an` gave the lines | n/a |
+| `printf ... >> wiki/log.md` with the string `raw/` in the text | blocked by the `raw/` write guard hook (text match; write target was inside the KB; the `Edit` tool wrote the entry) | n/a |
+| `git status --short`, `git log -3`, `wc -l`, `tail` with relative paths | ran | not probed |
 
 ## Summary (2026-10-26 run)
 
