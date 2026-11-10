@@ -2,7 +2,52 @@
 
 ## Last Lint Run
 
-2026-11-02 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-11-09 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-11-09 run)
+
+Report: `outputs/briefs/2026-11-09-dream-sequence.md`. Sixteenth fire of the scheduled task (log line 511, `2026-11-09T16:45:01`, on time); eleventh lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis (2026-08-17 to 2026-10-19 entries below) is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table below). Not green since 2026-07-27, 105 days.
+- **Phases 1-2 blocked.** `ls raw` via `Bash` refused; `Read` on one manifest `raw_file` refused; `Glob` on `~\Downloads\projects` refused. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `9c654f0` (the 2026-11-02 commit). `git status --short` returned nothing, so no tracked file changed since that commit and no owner file is swept into this run's commit.
+- Broken links: **0**. 88 distinct non-http strings, the same 86 real targets plus the same 2 prose strings in this file. Each string was matched by eye against the `Glob` listing of `wiki/` (37 markdown files and 2 `.jsonl` files). The second search over `README.md`, `HANDOFF.md`, the move note, `docs/` and `templates/` gave 11 links; all resolve to the 5 files in `docs/`. `outputs/` was not scanned.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file had 10 prose lines with the string at the start of this run, as forecast; this entry adds 1, so the next run will count 11.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - field `processing_status`: 31 `processed`, 20 `unprocessed`, 4 records without the field. Eleventh identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **98 days**, capability **75 days**. Neither date rolled. Both verdict sets are 105 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files (`lint.md` 6, `log.md` 2, `open-threads.md` 1, `stale-claims.md` 2 at lines 24 and 36). This entry adds no new literal.
+- Link-literal count: the placeholder link literal around the word `target` has 10 matches in `-o` mode, the same figure as on 2026-11-02. This entry adds none.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: three facts outside the wiki
+
+1. **The 2026-11-02 INCOMPLETE run logged `exit code 0`** (log line 510, 17:00:46). Sixth direct confirmation, after 2026-08-17, 2026-10-05, 2026-10-12, 2026-10-19 and 2026-10-26, that the wrapper reports success for a run whose own brief says `INCOMPLETE` (`HANDOFF.md` task 3 item 3).
+2. **Log lines 457 to 509 (the 2026-11-02 session) hold no `Hook cancelled` line.** The count stays at 13 lines, all at or before line 454. This is a datum only. It does not show that the MMS session capture succeeded on 2026-11-02.
+3. **The `Read` refusal on a `raw/` file names the junction target.** The call was `Read` on `raw\today_MMDDYYYY_brain_dump\today_06082026\sources.txt` (manifest line 5). The error says the path "resolves through a symlink to `~\Downloads\projects\today_MMDDYYYY_brain_dump\today_06082026\sources.txt`, which is outside the allowed working directories". So `raw/` still points at `projects`. This run cannot say whether that file, or `projects`, still exists; the refusal is a permission result.
+
+### Gate probes, named by tool and command string (2026-11-09)
+
+Only the probes that this run made are listed.
+
+| Tool | Command or target | Result |
+|---|---|---|
+| `Read` | toolkit `second-brain-dream-sequence/SKILL.md` | refused ("requested permissions to read ... but you haven't granted it yet") |
+| `Skill` | `dream-sequence` | loaded; it only points at the unreadable toolkit `SKILL.md` |
+| `Bash` | `python ~/second-brain/scripts/check-invariants.py; echo "EXIT=$?"` | refused ("contains multiple operations"; the `python` part and the `echo` part "require approval") |
+| `PowerShell` | the checker command followed by `; "EXIT=$LASTEXITCODE"` | refused ("Command contains expandable strings with embedded expressions"); this refusal is about the second statement, not about `python` |
+| `Bash` | `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("This command requires approval"), at the start and at the end |
+| `PowerShell` | `python ~/second-brain/scripts/check-invariants.py` (alone) | refused ("The following part requires approval"), at the start |
+| `Bash` | `python --version` | ran (`Python 3.13.5`) |
+| `Bash` | `ls raw` | refused ("may only list files in the allowed working directories") |
+| `Read` | `raw\today_MMDDYYYY_brain_dump\today_06082026\sources.txt` | refused; the error names the `projects` target (fact 3 above) |
+| `Glob` | `*` on `~\Downloads\projects` | refused (permission) |
+| `WebSearch` | query: BofA global fund manager survey November 2026 most crowded trade | refused after `ToolSearch` loaded the schema |
+| `Bash` | `git status --short`, `git log -3 --format=...`, `wc -l`, `grep` with relative paths | ran |
 
 ## Summary (2026-11-02 run)
 
