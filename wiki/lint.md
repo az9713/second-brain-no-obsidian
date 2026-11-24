@@ -2,7 +2,31 @@
 
 ## Last Lint Run
 
-2026-11-09 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-11-23 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-11-23 run)
+
+Report: `outputs/briefs/2026-11-23-dream-sequence.md`. Eighteenth fire of the scheduled task (log line 583, `2026-11-23T16:45:02`, on time); twelfth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table in the brief). Not green since 2026-07-27, 119 days.
+- **Phases 1-2 blocked.** `ls raw` via `Bash` refused. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 3 (`stale-claims.md`, `lint.md`, `log.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `1c8487e` (the 2026-11-09 commit). `git status --short` returned nothing.
+- Broken links: **0**. The same 88 distinct non-http strings as on 2026-11-09: 86 real targets plus 2 prose strings in this file.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file had 11 prose lines with the string at the start of this run, as forecast; this entry adds 1, so the next run will count 12.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed`, 4 records without the field. Twelfth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **112 days**, capability **89 days**. Neither date rolled. Both verdict sets are 119 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files. This entry adds no new literal.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: two facts outside the wiki
+
+1. **The 2026-11-16 fire did no work and logged `exit code 0`.** Log lines 567 to 582: 16:45:01 to 16:45:42, 41 seconds. The agent hit the skill-file and checker refusals, stopped, and wrote no file. No brief, no commit, no lint. Fourteen days passed between lint-only runs.
+2. **The 2026-11-09 INCOMPLETE run logged `exit code 0`** (log line 566). With fact 1, the seventh and eighth direct confirmations of the wrapper gap (`HANDOFF.md` task 3 item 3).
 
 ## Summary (2026-11-09 run)
 
