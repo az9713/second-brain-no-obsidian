@@ -16,7 +16,7 @@ Log lines 621 to 622 hold a warning that no earlier fire logged (1 line in 628 c
 - Forecast, not observed: the 2026-12-07 fire fails at sign-in unless one of the two commands is run first. If it fails, no lint runs and no brief lands.
 - The two commands that the message gives: `claude auth login`, or `claude setup-token` for unattended jobs.
 - The phrase "in 2 days at the earliest" does not agree with the date 2026-12-03, which is 3 days after this fire. The text is quoted as logged.
-- This run cannot renew the sign-in. It is an owner action.
+- This run cannot sign in again. It is an owner action. The message says that a renewal does not move the dates, so the action is a new sign-in.
 
 ## Summary
 
@@ -24,7 +24,7 @@ Log lines 621 to 622 hold a warning that no earlier fire logged (1 line in 628 c
 - Wiki pages created: 0.
 - Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Also `HANDOFF.md` and this brief.
 - Lint findings: 0 defects. 2 overdue stale-claim windows.
-- Deferred actions: sign-in renewal (new, dated), web pass, `.vtt` disposition, restore decision for `raw/`, toolkit fix, MMS capture check. All except the first carry forward.
+- Deferred actions: a new sign-in (new, dated), web pass, `.vtt` disposition, restore decision for `raw/`, toolkit fix, MMS capture check. All except the first carry forward.
 
 ## What changed since 2026-11-23
 
@@ -81,7 +81,7 @@ The run did not read or re-implement the checker. No check in this brief stands 
 - Stale claims: **2 windows overdue.** See the table below.
 - Duplicate candidates: 0 new.
 - Orphaned pages: **0**. `index.md` links 30 unique `concepts/` and `sources/` targets = all 16 concept pages and all 14 source pages.
-- Broken links: **0**. `grep -ohE` over `wiki/*.md`, `wiki/concepts/*.md` and `wiki/sources/*.md` gave 88 distinct non-http strings, the same set as on 2026-11-23. Each one was matched by eye against the listing of `wiki/`. 86 are real targets, and 2 are prose strings in `lint.md`. One check was added this run, for where each link form starts: 0 sibling-form links in the 7 root files, 0 parent-form links in the root files, and 0 root-form links in the 30 concept and source pages. So each link form resolves from the folder that holds it. Files outside `wiki/` were not re-scanned. `git diff --name-only 1c8487e HEAD` shows that the only files outside `wiki/` that changed since the 2026-11-09 commit are `HANDOFF.md` and the 2026-11-23 brief, both written by the 2026-11-23 run.
+- Broken links: **0**. `grep -ohE` over `wiki/*.md`, `wiki/concepts/*.md` and `wiki/sources/*.md` gave 88 distinct non-http strings, the same set as on 2026-11-23. Each one was matched by eye against the listing of `wiki/`. 86 are real targets, and 2 are prose strings in `lint.md`. One check was added this run, for where each link form starts: 0 sibling-form links in the 7 root files, 0 parent-form links in the root files, 0 root-form links in the 30 concept and source pages, 0 bare concept names in the 14 source pages, 0 bare source names in the 16 concept pages, and the 1 link to `source_manifest.jsonl` is in `index.md`, in the same folder as the file. So each link form resolves from the folder that holds it. Files outside `wiki/` were not re-scanned. `git diff --name-only 1c8487e HEAD` shows that the only files outside `wiki/` that changed since the 2026-11-09 commit are `HANDOFF.md` and the 2026-11-23 brief, both written by the 2026-11-23 run.
 - Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. `lint.md` had 12 prose lines with the string, as forecast; this run's entry adds 1, so the next run will count 13.
 - Retrieval defects: 0 new.
 - Registry drift: **0**. 0 stale `raw/today_06082026/` paths in `processed.md`.
@@ -121,7 +121,7 @@ Neither date was rolled. `WebSearch` and the Exa search tool were refused, so no
 
 Item 1 is new and has a date. Items 2 to 8 are unchanged from 2026-11-23, with the counts moved forward.
 
-1. **Renew the sign-in before Monday 2026-12-07.** Run `claude auth login`, or `claude setup-token` for the scheduled task. The log message gives 2026-12-03 to 2026-12-06 as the end of the current sign-in.
+1. **Sign in again before Monday 2026-12-07.** Run `claude auth login`, or `claude setup-token` for the scheduled task. The log message gives 2026-12-03 to 2026-12-06 as the end of the current sign-in.
 2. **Web pass.** 119 and 96 days overdue. One interactive session with web search re-verifies 11 claims and sets 2 dates. First read `check-invariants.py` to learn whether its review-date scan covers `stale-claims.md` only or all of `wiki/`.
 3. **Decide the `.vtt` disposition.** Options (a) `processed` and (b) `superseded` need no `raw/` access. Option (c) needs `raw/`.
 4. **Decide what to restore from `D:` if `projects` was deleted.** The table is in `README.md`.
