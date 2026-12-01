@@ -2,7 +2,33 @@
 
 ## Last Lint Run
 
-2026-11-23 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+2026-11-30 (dream sequence - lint-only run; phases 0-2 blocked, see below)
+
+## Summary (2026-11-30 run)
+
+Report: `outputs/briefs/2026-11-30-dream-sequence.md`. Nineteenth fire of the scheduled task (log line 620, `2026-11-30T17:14:40`, 29 min 40 s late); thirteenth lint-only brief; 0 complete runs since 2026-07-21. Delta entry - the systemic diagnosis is unchanged and not restated.
+
+- **Phase 0 checker did NOT run**, at the start or the end. Refused via `Bash` and via `PowerShell` (gate table in the brief). Not green since 2026-07-27, 126 days.
+- **Phases 1-2 blocked.** `ls raw` via `Bash` refused. 0 raw files processed - blocked, not "none pending". Nothing written under `raw/`.
+- Wiki pages created: 0. Wiki pages updated: 4 (`stale-claims.md`, `lint.md`, `log.md`, `open-threads.md`). Plus `HANDOFF.md` and the brief.
+- **Repairs needed: 0.** HEAD at start: `6660ab8` (the 2026-11-23 commit). `git status --short` returned nothing.
+- Broken links: **0**. The same 88 distinct non-http strings as on 2026-11-23: 86 real targets plus 2 prose strings in this file. Origin check: 0 sibling-form links in the 7 root files, 0 parent-form links in the root files, 0 root-form links in the 30 concept and source pages.
+- Orphaned pages: **0**. `index.md` links 30 unique `concepts/`|`sources/` targets = all 16 concept and 14 source pages.
+- Missing provenance: **0**. 30 pages carry exactly 1 `Evidence tier` line. This file had 12 prose lines with the string at the start of this run, as forecast; this entry adds 1, so the next run will count 13.
+- Registry drift: **0**. 0 hits for `raw/today_06082026/` in `processed.md`.
+- Manifest: unchanged at 55 records - 31 `processed`, 20 `unprocessed`, 4 records without the field. Thirteenth identical count.
+- Contradictions: 2 on file (C-2026-06-08-001 resolved, C-2026-06-08-002 open). 0 new. Duplicates / retrieval defects: 0 new.
+- Provenance path integrity: **not checked** - requires `raw/`.
+- Stale claims: **2 windows OVERDUE** - market **119 days**, capability **96 days**. Neither date rolled. Both verdict sets are 126 days old.
+- Review-date pattern: unchanged at 11 lines in 4 files. This entry adds no new literal.
+- `.vtt` disposition: unchanged, awaiting the user's one-line decision.
+
+### New this run: four facts outside the wiki
+
+1. **The sign-in for the scheduled task ends before the next fire.** Log lines 621 to 622, first occurrence in the log: `Warning: this sign-in ends between 2026-12-03 and 2026-12-06 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.` The next fire is Monday 2026-12-07, 1 day after the latest end date. Forecast, not observed: that fire will fail to authenticate unless the owner runs one of the two commands first. The phrase "in 2 days" does not agree with the date 2026-12-03, which is 3 days after this fire; the text is quoted as logged.
+2. **The 2026-11-23 INCOMPLETE run logged `exit code 0`** (log line 619, 16:49:32). Ninth direct confirmation of the wrapper gap (`HANDOFF.md` task 3 item 3).
+3. **The Exa search tool is refused too.** `mcp__claude_ai_Exa__web_search_exa` was loaded by `ToolSearch` and called once with a public query. Result: "requested permissions to use ... but you haven't granted it yet". No earlier run tried this tool. The web block covers both search tools.
+4. **`Hook cancelled`: 13 hook-failure lines, unchanged.** A text search gives 15 lines. Lines 496 and 552 are text from the 2026-11-02 and 2026-11-09 session summaries that quote the phrase. The 13 hook-failure lines are at or before line 454. Lines 584 to 618 (the 2026-11-23 session) hold none.
 
 ## Summary (2026-11-23 run)
 
