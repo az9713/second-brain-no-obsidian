@@ -28,6 +28,22 @@
 
 - [Subagent Orchestration](concepts/subagent-orchestration.md) - One smart orchestrator delegating bounded work to isolated, often read-only specialist subagents; description fields as routing predicates.
 
+## Dec 2026 Catalog (2026-12-03 batch, generated-summary tier)
+
+Built from ~360 cataloged items (project_v3, collections_v2, ai-deep-dives) by theme, not item by item. Claims rest on LLM summaries of videos.
+
+- [Claude Code Practice](concepts/claude-code-practice.md) - Skills, hooks, subagents, usage limits, context and design workflows, as reported across ~134 videos.
+- [Agent Harnesses and Software Factories](concepts/agent-harnesses-and-software-factories.md) - The harness around a model, orchestration patterns, and fully agentic software production.
+- [AI Security and Safety](concepts/ai-security-and-safety.md) - Attacks on coding agents, agent lockdown, AI-assisted malware and defense.
+- [AI, Work and Business](concepts/ai-work-and-business.md) - AI and jobs, AI spending vs. infrastructure build-out, startups and business models.
+- [Model Releases and Benchmarks](concepts/model-releases-and-benchmarks.md) - New frontier models and the tests creators ran on them; dates quickly.
+- [Local and Open Models](concepts/local-and-open-models.md) - Running models on own hardware, open-weight releases, uncensored variants.
+- [Generative Media Tools](concepts/generative-media-tools.md) - Image, video, voice, motion capture and 3D generation workflows.
+- [AI Research and Training](concepts/ai-research-and-training.md) - Training methods, recursive self-improvement, evaluation research.
+- [Mathematics and Science](concepts/mathematics-and-science.md) - Riemann hypothesis, lattice-based proofs, AI for math, BCI and hardware.
+
+Catalog hubs: [project_v3](sources/2026-12-03-catalog-project-v3.md) · [collections_v2](sources/2026-12-03-catalog-collections-v2.md) · [daily-summaries](sources/2026-12-03-catalog-daily-summaries.md) · [ai-deep-dives](sources/2026-12-03-catalog-ai-deep-dives.md)
+
 ## Sources
 
 - [Jay Second-Brain Video Transcript](sources/2026-06-08-jay-second-brain-video.md)
@@ -44,6 +60,10 @@
 - [Apple at WWDC, Anthropic, Microsoft vs. OpenAI (Kantrowitz / Roy)](sources/2026-06-08-kantrowitz-apple-wwdc-ai.md)
 - [Why Coding Is the First Undeniable AI Use Case (a16z / Evans)](sources/2026-06-08-a16z-benedict-evans-coding.md)
 - [How to Build Claude Subagents (Nate Herk)](sources/2026-06-09-nate-herk-claude-subagents.md)
+- [Catalog: project_v3 (local)](sources/2026-12-03-catalog-project-v3.md)
+- [Catalog: collections_v2 (local)](sources/2026-12-03-catalog-collections-v2.md)
+- [Catalog: daily-summaries (GitHub)](sources/2026-12-03-catalog-daily-summaries.md)
+- [Catalog: ai-deep-dives (GitHub)](sources/2026-12-03-catalog-ai-deep-dives.md)
 
 ## Maintenance
 
