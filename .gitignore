@@ -9,3 +9,5 @@ Thumbs.db
 .ignore/
 raw/
 raw.archive-*/
+
+HANDOFF.md
