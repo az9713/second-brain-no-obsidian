@@ -6,17 +6,29 @@
 - Evidence tier: generated-summary
 - URL or origin: https://github.com/az9713/ai-deep-dives (site: https://az9713.github.io/ai-deep-dives/)
 - Captured date: 2026-12-03
-- Raw file: none (remote; page list read from README at commit `23ecf66`)
+- Raw file: none (remote; page list read from README at commit `23ecf66`; 12 pages added 2026-12-03 from the repo file tree at commit `87a38f3`)
 - Hash: n/a
 
 ## Summary
 
-50 explainer pages, 2026-11-25 to 2026-12-02, one self-contained HTML page per source video. Most pages were built from the same videos that sit in `collections_v2` and `project_v3`, so their themes are covered by the concept pages below. A local copy of the repo also sits at `project_v3/ai-deep-dives` (cataloged there as one item).
+62 explainer pages, 2026-11-25 to 2026-12-03, one self-contained HTML page per source video. Most pages were built from the same videos that sit in `collections_v2` and `project_v3`, so their themes are covered by the concept pages below. A local copy of the repo also sits at `project_v3/ai-deep-dives` (cataloged there as one item).
 
 ## Pages
 
 | Date | Page | Source |
 |---|---|---|
+| 2026-12-03 | [The new ChatGPT iPhone app: Dots as orchestrator, Codex as the hands](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/chatgpt-app-redesign-dots-codex-riley-brown.html) | Riley Brown |
+| 2026-12-03 | [Claude OS: skills, an Obsidian vault and a voice HUD](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/claude-os-three-layers-chase-ai.html) | Chase AI |
+| 2026-12-03 | [Video Editing Is Coding](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/dive-radio-ai-video-motion-editing-riley-brown.html) | Riley Brown |
+| 2026-12-03 | [First Look: Gemini 4 Neon in Antigravity](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/gemini-4-neon-antigravity-first-look-tonbi.html) | Tonbi's AI Garage |
+| 2026-12-03 | [Grok Bot: four updates this week](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/grokbot-4-updates-brock-mesarich.html) | Brock Mesarich |
+| 2026-12-03 | [NSA Says Move to PQC Now](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/nsa-pqc-advisory-ecc-better-stack.html) | Better Stack |
+| 2026-12-03 | [Post-AI Cryptography Warning](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/post-quantum-crypto-nate-herk.html) | Nate Herk |
+| 2026-12-03 | [SWE to FDE in 6 Months](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/swe-to-fde-6-months-eric-programming.html) | Eric Programming |
+| 2026-12-03 | [System Design in 11 Lessons](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/system-design-11-lessons-eric-tech.html) | Eric Tech |
+| 2026-12-02 | [Cole Medin — Delusional Prompts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/delusional-prompts-cole-medin.html) | Cole Medin |
+| 2026-12-02 | [Amazon Ergo 1.0 — Coding benchmark deep dive](https://az9713.github.io/ai-deep-dives/amazon-ergo-ai-coding-benchmark.html) (repo root; date is the commit date) | AI Coding |
+| 2026-12-02 | [Amazon Ergo vs Kimi K3.1 Pro — Chase AI deep dive](https://az9713.github.io/ai-deep-dives/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html) (repo root; date is the commit date) | Chase AI |
 | 2026-12-02 | [How the top 1% will use AI in 2027: Riley Brown's nine use cases](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/top-1-percent-ai-2027-riley-brown.html) | Riley Brown |
 | 2026-12-02 | [ChatGPTforce and the end of logging in: Salesforce's Patrick Stokes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/salesforce-chatgptforce-patrick-stokes-nate-b-jones.html) | Nate B Jones |
 | 2026-12-02 | [Nemotron Labs Image: an LLM that draws token by token](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/nemotron-labs-image-sam-witteveen.html) | Sam Witteveen |
@@ -70,7 +82,8 @@
 
 ## Limitations
 
-- The repo tree has 3 HTML files not listed in its README (2 root-level pages and the index); they are not listed here.
+- The 2 root-level pages are listed with their commit date, because they have no date folder. The repo's `index.html` is not listed.
+- Source check (2026-12-03): the YouTube video ID of each of the 62 pages was matched against item folders in `collections_v2` and `project_v3`. 54 of 62 pages have a registered source item; 3 of these were registered in run `20261203-ai-deep-dives-gap-fill` (see `log.md`). 8 pages have no local source copy: Austin Marchese security (`KPaI1IpyZOk`), Riley Brown ChatGPT app (`d9DXwtHdqgw`), Chase AI Claude OS (`rS8NQr95Ddo`), Riley Brown Dive Radio (`ZijQB_lv280`), Tonbi Gemini 4 Neon (`-_-ec5YHwcI`), Brock Mesarich Grok Bot (`WYw9JD9ONNI`), Eric Programming SWE to FDE (`McdiaK9WyO0`), Eric Tech system design (`v3yiCJl77U8`). A capture on 2026-12-03 failed: YouTube returned HTTP 429 for captions, and the Gemini API returned its monthly spending cap.
 - Pages were not re-read for this catalog; titles come from the README.
 
 ## Related Pages
